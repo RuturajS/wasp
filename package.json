@@ -1,0 +1,21 @@
+{
+    "name": "Wasp",
+    "version": "1.0.0",
+    "description": "Lightweight local-first API testing tool - BurpSuite Repeater + Postman replacement",
+    "author": "Ruturaj Sharbidre",
+    "scripts": {
+        "dev": "concurrently \"npm run server\" \"npm run client\" --names \"SERVER,CLIENT\" --prefix-colors \"cyan,magenta\"",
+        "server": "nodemon server/index.js",
+        "client": "cd client && npm run dev",
+        "install:all": "npm install && cd client && npm install",
+        "build": "cd client && npm run build"
+    },
+    "dependencies": {
+        "axios": "^1.6.7",
+        "concurrently": "^8.2.2",
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "nodemon": "^3.1.0"
+    },
+    "devDependencies": {}
+}

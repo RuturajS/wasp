@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0d0d0d;
+  color: #e5e5e5;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* ─── Selection ───────────────────────────────────────────────────────────── */
+::selection { background: #2563eb55; color: #fff; }
+
+/* ─── React-RND window styles ─────────────────────────────────────────────── */
+.rnd-window {
+  background: #111111;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  transition: box-shadow 0.15s ease;
+}
+
+.rnd-window:hover {
+  box-shadow: 0 6px 32px rgba(0,0,0,0.8);
+}
+
+.rnd-window.selected {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6, 0 6px 32px rgba(59,130,246,0.2);
+}
+
+.rnd-window.compare-selected {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 1px #a78bfa, 0 6px 32px rgba(167,139,250,0.2);
+}
+
+/* ─── Window Header drag handle ───────────────────────────────────────────── */
+.window-header {
+  cursor: grab;
+  user-select: none;
+}
+.window-header:active { cursor: grabbing; }
+
+/* ─── Method badge colors ─────────────────────────────────────────────────── */
+.method-get    { color: #4ade80; border-color: #4ade8044; background: #4ade8011; }
+.method-post   { color: #60a5fa; border-color: #60a5fa44; background: #60a5fa11; }
+.method-put    { color: #fb923c; border-color: #fb923c44; background: #fb923c11; }
+.method-patch  { color: #a78bfa; border-color: #a78bfa44; background: #a78bfa11; }
+.method-delete { color: #f87171; border-color: #f87171dd; background: #f8717111; }
+
+/* ─── Syntax highlighting ─────────────────────────────────────────────────── */
+.json-viewer { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; }
+.json-key     { color: #60a5fa; }
+.json-string  { color: #4ade80; }
+.json-number  { color: #fb923c; }
+.json-boolean { color: #a78bfa; }
+.json-null    { color: #f87171; }
+.xml-tag      { color: #22d3ee; }
+.xml-attr     { color: #facc15; }
+.xml-value    { color: #4ade80; }
+.xml-comment  { color: #555; }
+
+/* ─── Status code colors ──────────────────────────────────────────────────── */
+.status-2xx { color: #4ade80; }
+.status-3xx { color: #facc15; }
+.status-4xx { color: #fb923c; }
+.status-5xx { color: #f87171; }
+.status-err { color: #f87171; }
+
+/* ─── Tabs ────────────────────────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #2a2a2a;
+  background: #0d0d0d;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+}
+.tab-btn {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.1s, border-color 0.1s;
+  background: none;
+  border-top: none; border-left: none; border-right: none;
+}
+.tab-btn:hover { color: #aaa; }
+.tab-btn.active { color: #e5e5e5; border-bottom-color: #3b82f6; }
+
+/* ─── Inputs ──────────────────────────────────────────────────────────────── */
+.input-base {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  color: #e5e5e5;
+  padding: 4px 8px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.1s;
+  font-family: inherit;
+}
+.input-base:focus { border-color: #3b82f6; }
+.input-base::placeholder { color: #444; }
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.1s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.btn-primary {
+  background: #1d4ed8;
+  color: #fff;
+  border-color: #2563eb;
+}
+.btn-primary:hover { background: #2563eb; }
+.btn-ghost {
+  background: transparent;
+  color: #aaa;
+  border-color: #2a2a2a;
+}
+.btn-ghost:hover { background: #1a1a1a; color: #e5e5e5; }
+.btn-danger {
+  background: transparent;
+  color: #f87171;
+  border-color: #3a1a1a;
+}
+.btn-danger:hover { background: #1a0a0a; }
+.btn-success {
+  background: #14532d;
+  color: #4ade80;
+  border-color: #166534;
+}
+.btn-success:hover { background: #166534; }
+.btn-icon {
+  padding: 3px 6px;
+  background: transparent;
+  color: #666;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.btn-icon:hover { background: #222; color: #e5e5e5; }
+
+/* ─── Diff viewer ─────────────────────────────────────────────────────────── */
+.diff-added   { background: #14532d33; color: #4ade80; }
+.diff-removed { background: #7f1d1d33; color: #f87171; }
+.diff-changed { background: #78350f33; color: #fb923c; }
+
+/* ─── Timeline bar ────────────────────────────────────────────────────────── */
+.timeline-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #3b82f6;
+  transition: width 0.3s ease;
+}
+.timeline-bar.slowest { background: #f87171; }
+.timeline-bar.fastest { background: #4ade80; }
+
+/* ─── History panel ───────────────────────────────────────────────────────── */
+.history-item:hover { background: #1a1a1a; }
+
+/* ─── Tooltip ─────────────────────────────────────────────────────────────── */
+.tooltip { position: relative; }
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #e5e5e5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+  border: 1px solid #333;
+  z-index: 9999;
+}
+.tooltip:hover::after { opacity: 1; }
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+.animate-fade-in { animation: fadeIn 0.15s ease-out; }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.animate-slide-up { animation: slideUp 0.15s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: translateY(0) } }
+
+/* ─── Loading spinner ─────────────────────────────────────────────────────── */
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid #333;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.5s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Overlay modal ───────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.1s;
+}
+.modal-box {
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  animation: slideUp 0.15s;
+}
+
+/* ─── Key-value row ───────────────────────────────────────────────────────── */
+.kv-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/* ─── Response area ───────────────────────────────────────────────────────── */
+.response-area {
+  flex: 1;
+  overflow: auto;
+  background: #0d0d0d;
+  padding: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* — Compare layout */
+.compare-side { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+.compare-divider { width: 1px; background: #2a2a2a; flex-shrink: 0; }
